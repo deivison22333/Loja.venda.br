@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Pagamento PIX</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#050505;color:#e5e7eb}
+header{padding:15px;border-bottom:1px solid #1f2933}
+.logo{color:#00c8ff;font-weight:900;font-size:18px}
+main{max-width:1100px;margin:auto;padding:20px}
+.checkout{display:grid;grid-template-columns:2fr 1fr;gap:20px}
+.box{background:#0b0b0b;border:1px solid #1f2933;border-radius:12px;padding:20px}
+input{width:100%;padding:10px;background:#050505;border:1px solid #1f2933;border-radius:8px;color:#fff}
+.pixbox{background:#020617;border:1px dashed #22c55e;padding:15px;border-radius:10px;margin-top:10px}
+.btn{width:100%;padding:14px;border:none;border-radius:10px;font-weight:bold;margin-top:15px;cursor:pointer}
+.green{background:#22c55e;color:#000}
+.total{font-size:18px;font-weight:bold;margin-top:10px}
+small{color:#9ca3af}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">The Blox | Checkout</div>
+</header>
+
+<main>
+
+<h2>Carrinho de compras</h2>
+
+<div class="checkout">
+
+  <!-- PAGAMENTO -->
+  <div class="box">
+    <h3>Informações de pagamento</h3>
+    <p>🔹 Método selecionado: <b>PIX</b></p>
+
+    <label>Informe o seu e-mail</label>
+    <input id="email">
+
+    <label>Informe novamente o seu e-mail</label>
+    <input id="email2">
+
+    <div class="pixbox">
+      <b>Chave PIX (Copie e pague):</b>
+      <p style="word-break:break-all;color:#22c55e">
+        e4193aaa-3016-4ffa-bce4-55f8ff760691
+      </p>
+      <small>
+        Após o pagamento, clique em <b>JÁ PAGUEI</b> e envie o comprovante no WhatsApp.
+      </small>
+    </div>
+  </div>
+
+  <!-- RESUMO -->
+  <div class="box">
+    <h3>Resumo da compra</h3>
+
+    <p id="produto"></p>
+    <div class="total">Total: R$ <span id="valor"></span></div>
+
+    <label>
+      <input type="checkbox" id="termos">
+      Li e concordo com os Termos de Serviço
+    </label>
+
+    <button class="btn green" onclick="paguei()">JÁ PAGUEI</button>
+  </div>
+
+</div>
+
+</main>
+
+<script>
+document.getElementById("produto").innerText =
+  localStorage.getItem("produto");
+
+document.getElementById("valor").innerText =
+  localStorage.getItem("valor");
+
+function paguei(){
+  const email = document.getElementById("email").value;
+  const email2 = document.getElementById("email2").value;
+  const termos = document.getElementById("termos").checked;
+
+  if(email === "" || email !== email2){
+    alert("E-mails não conferem");
+    return;
+  }
+  if(!termos){
+    alert("Aceite os termos para continuar");
+    return;
+  }
+
+  const whatsapp = "5528999089721";
+
+  const msg = encodeURIComponent(
+    "🧾 *PAGAMENTO PIX REALIZADO*\n\n"+
+    "📦 Produto: "+localStorage.getItem("produto")+"\n"+
+    "💰 Valor: R$ "+localStorage.getItem("valor")+"\n"+
+    "📧 Email: "+email+"\n\n"+
+    "📎 Vou enviar o comprovante agora."
+  );
+
+  window.location.href =
+    "https://wa.me/"+whatsapp+"?text="+msg;
+}
+</script>
+
+</body>
+</html>
+
